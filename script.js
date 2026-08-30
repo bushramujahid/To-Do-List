@@ -84,9 +84,13 @@ function renderTasks() {
     });
 
     deleteBtn.addEventListener('click', () => {
-      tasks = tasks.filter((item) => item.id !== task.id);
-      saveTasks();
-      renderTasks();
+      listItem.classList.add('removing');
+
+      setTimeout(() => {
+        tasks = tasks.filter((item) => item.id !== task.id);
+        saveTasks();
+        renderTasks();
+      }, 180);
     });
 
     main.append(checkbox, text);

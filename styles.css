@@ -88,6 +88,16 @@ h1 {
   outline: none;
   border-color: rgba(79, 70, 229, 0.5);
   box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  animation: focusGlow 0.25s ease;
+}
+
+@keyframes focusGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.08);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  }
 }
 
 .primary-btn,
@@ -96,7 +106,7 @@ h1 {
 .delete-btn {
   border: none;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .primary-btn:hover,
@@ -104,6 +114,13 @@ h1 {
 .filter-btn:hover,
 .delete-btn:hover {
   transform: translateY(-1px);
+}
+
+.primary-btn:active,
+.secondary-btn:active,
+.filter-btn:active,
+.delete-btn:active {
+  transform: translateY(0);
 }
 
 .primary-btn {
@@ -174,6 +191,27 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 14px 16px;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  animation: slideIn 0.28s ease forwards;
+}
+
+.task-item.removing {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(14px) scale(0.98);
+  }
 }
 
 .task-main {
@@ -193,12 +231,29 @@ h1 {
   position: relative;
   cursor: pointer;
   background: white;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.task-check:hover {
+  transform: scale(1.08);
 }
 
 .task-check:checked {
   background: var(--success);
   border-color: var(--success);
+  animation: checkPop 0.22s ease;
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .task-check:checked::after {
@@ -221,6 +276,7 @@ h1 {
 .task-item.completed .task-text {
   color: var(--muted);
   text-decoration: line-through;
+  transition: all 0.2s ease;
 }
 
 .delete-btn {
@@ -231,6 +287,11 @@ h1 {
   font-weight: 700;
 }
 
+.delete-btn:hover {
+  background: #fecaca;
+  box-shadow: 0 8px 16px rgba(239, 68, 68, 0.12);
+}
+
 .empty-state {
   border: 1px dashed var(--border);
   border-radius: 16px;
@@ -238,6 +299,18 @@ h1 {
   text-align: center;
   color: var(--muted);
   background: #fbfcff;
+  animation: fadeIn 0.24s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .sr-only {
