@@ -82,6 +82,16 @@ input {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
+.task-date {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  border-radius: 999px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
 .app {
   width: min(90vw, 760px);
   padding: 24px;
