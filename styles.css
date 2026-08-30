@@ -21,8 +21,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-family: 'Inter', sans-serif;
   background: linear-gradient(135deg, #eef4ff 0%, #f9fbff 100%);
   color: var(--text);
@@ -31,6 +32,53 @@ body {
 button,
 input {
   font: inherit;
+}
+
+.topbar {
+  width: 100%;
+  padding: 18px 24px 0;
+}
+
+.navbar {
+  width: min(90vw, 760px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(223, 231, 255, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+  padding: 14px 18px;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-dark);
+  background: rgba(79, 70, 229, 0.08);
 }
 
 .app {
@@ -326,6 +374,26 @@ h1 {
 }
 
 @media (max-width: 600px) {
+  .topbar {
+    padding-top: 12px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    width: min(90vw, 760px);
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    flex: 1;
+    text-align: center;
+  }
+
   .todo-panel {
     padding: 20px 16px;
   }
