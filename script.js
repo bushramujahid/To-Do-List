@@ -6,20 +6,36 @@ const taskList = document.getElementById('task-list');
 const taskCount = document.getElementById('task-count');
 const clearCompletedBtn = document.getElementById('clear-completed');
 const filterButtons = document.querySelectorAll('.filter-btn');
-const navLinks = document.querySelectorAll('.nav-link');
+const weekSelect = document.getElementById('week-select');
 
 let tasks = loadTasks();
 let currentFilter = 'all';
 let currentView = 'home';
 
-function isSameDay(dateValue) {
+function getStartOfWeek(date = new Date()) {
+  const result = new Date(date);
+  const day = result.getDay();
+  result.setDate(result.getDate() - day);
+  result.setHours(0, 0, 0, 0);
+  return result;
+}
+
+function getWeekDates() {
+  const start = getStartOfWeek();
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(start);
+    date.setDate(start.getDate() + index);
+    return date;
+  });
+}
+
+function isSameDay(dateValue, targetDate = new Date()) {
   const taskDate = new Date(dateValue);
-  const today = new Date();
 
   return (
-    taskDate.getFullYear() === today.getFullYear() &&
-    taskDate.getMonth() === today.getMonth() &&
-    taskDate.getDate() === today.getDate()
+    taskDate.getFullYear() === targetDate.getFullYear() &&
+    taskDate.getMonth() === targetDate.getMonth() &&
+    taskDate.getDate() === targetDate.getDate()
   );
 }
 
@@ -54,6 +70,11 @@ function getVisibleTasks() {
   let filteredTasks = tasks.filter((task) => {
     if (currentView === 'today') {
       return isSameDay(task.createdAt || task.createdDate || Date.now());
+    }
+
+    if (currentView.startsWith('day-')) {
+      const selectedDate = new Date(currentView.replace('day-', ''));
+      return isSameDay(task.createdAt || task.createdDate || Date.now(), selectedDate);
     }
 
     if (currentView === 'completed') {
@@ -165,6 +186,47 @@ function addTask(taskText) {
   renderTasks();
 }
 
+function buildWeekOptions() {
+  const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const weekDates = getWeekDates();
+
+  weekSelect.innerHTML = '';
+
+  const options = [
+    { label: 'Home', value: 'home' },
+    { label: 'Today', value: 'today' },
+    ...weekDates.map((date) => ({
+      label: `${weekdayNames[date.getDay()]}`,
+      value: `day-${date.toISOString()}`
+    })),
+    { label: 'Completed', value: 'completed' }
+  ];
+
+  options.forEach((optionData) => {
+    const option = document.createElement('option');
+    option.value = optionData.value;
+    option.textContent = optionData.label;
+    weekSelect.appendChild(option);
+  });
+
+  weekSelect.value = currentView;
+}
+
+weekSelect.addEventListener('change', () => {
+  currentView = weekSelect.value;
+  currentFilter = 'all';
+
+  if (currentView === 'completed') {
+    currentFilter = 'completed';
+  }
+
+  filterButtons.forEach((button) => {
+    button.classList.toggle('active', button.dataset.filter === currentFilter);
+  });
+
+  renderTasks();
+});
+
 taskForm.addEventListener('submit', (event) => {
   event.preventDefault();
   addTask(taskInput.value);
@@ -184,39 +246,11 @@ filterButtons.forEach((button) => {
   });
 });
 
-navLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    event.preventDefault();
-    currentView = link.dataset.view;
-
-    navLinks.forEach((navLink) => {
-      navLink.classList.toggle('active', navLink === link);
-    });
-
-    if (currentView === 'home') {
-      currentFilter = 'all';
-    }
-
-    if (currentView === 'completed') {
-      currentFilter = 'completed';
-    }
-
-    if (currentView === 'today') {
-      currentFilter = 'all';
-    }
-
-    filterButtons.forEach((button) => {
-      button.classList.toggle('active', button.dataset.filter === currentFilter);
-    });
-
-    renderTasks();
-  });
-});
-
 clearCompletedBtn.addEventListener('click', () => {
   tasks = tasks.filter((task) => !task.completed);
   saveTasks();
   renderTasks();
 });
 
+buildWeekOptions();
 renderTasks();
